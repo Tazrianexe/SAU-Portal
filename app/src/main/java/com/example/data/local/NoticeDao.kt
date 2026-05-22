@@ -9,6 +9,9 @@ interface NoticeDao {
     @Query("SELECT * FROM notices ORDER BY id DESC")
     fun getAllNoticesFlow(): Flow<List<Notice>>
 
+    @Query("SELECT * FROM notices")
+    suspend fun getAllNotices(): List<Notice>
+
     @Query("SELECT * FROM notices WHERE isBookmarked = 1 ORDER BY id DESC")
     fun getBookmarkedNoticesFlow(): Flow<List<Notice>>
 

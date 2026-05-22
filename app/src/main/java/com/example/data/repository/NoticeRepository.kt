@@ -76,4 +76,27 @@ class NoticeRepository(private val noticeDao: NoticeDao) {
             noticeDao.insertNotices(initialNotices)
         }
     }
+
+    suspend fun syncLiveNotices() {
+        try {
+            val liveNotices = com.example.data.remote.SauNetworkService.fetchLiveNotices()
+            if (liveNotices.isNotEmpty()) {
+                val existingList = noticeDao.getAllNotices()
+                val existingMap = existingList.associateBy { it.title }
+                
+                val noticesToInsert = liveNotices.map { liveNotice ->
+                    val existing = existingMap[liveNotice.title]
+                    if (existing != null) {
+                        // Preserve the local bookmark state and exact database ID
+                        liveNotice.copy(id = existing.id, isBookmarked = existing.isBookmarked)
+                    } else {
+                        liveNotice
+                    }
+                }
+                noticeDao.insertNotices(noticesToInsert)
+            }
+        } catch (e: Exception) {
+            android.util.Log.e("NoticeRepository", "Failed to sync live notices: ${e.message}")
+        }
+    }
 }

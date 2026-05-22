@@ -37,6 +37,9 @@ class PortalViewModel(application: Application) : AndroidViewModel(application) 
     private val _selectedCategory = MutableStateFlow("All")
     val selectedCategory = _selectedCategory.asStateFlow()
 
+    private val _isRefreshing = MutableStateFlow(false)
+    val isRefreshing = _isRefreshing.asStateFlow()
+
     // Screen selection tab
     private val _currentTab = MutableStateFlow(PortalTab.INFO)
     val currentTab = _currentTab.asStateFlow()
@@ -81,9 +84,30 @@ class PortalViewModel(application: Application) : AndroidViewModel(application) 
             initialValue = emptyList()
         )
 
-        // Populate database asynchronously
+        // Populate database asynchronously and refresh from the portal on startup
         viewModelScope.launch {
             repository.populateInitialDataIfNeeded()
+            try {
+                _isRefreshing.value = true
+                repository.syncLiveNotices()
+            } catch (e: Exception) {
+                android.util.Log.e("PortalViewModel", "Initial sync failed: ${e.message}")
+            } finally {
+                _isRefreshing.value = false
+            }
+        }
+    }
+
+    fun refreshLiveNotices() {
+        viewModelScope.launch {
+            try {
+                _isRefreshing.value = true
+                repository.syncLiveNotices()
+            } catch (e: Exception) {
+                android.util.Log.e("PortalViewModel", "Refresh sync failed: ${e.message}")
+            } finally {
+                _isRefreshing.value = false
+            }
         }
     }
 
