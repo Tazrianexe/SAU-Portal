@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    
+    <!-- Outer Circular White Border of the Emblem -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFF"
+        android:strokeWidth="2.5"
+        android:pathData="M 54,20 A 34,34 0 1,1 53.9,20 Z" />
+
+    <!-- Open Book Pages (Education Backbone) -->
+    <path
+        android:fillColor="#D5F3D1"
+        android:pathData="M32,68 C42,65 52,65 54,68 C56,65 66,65 76,68 L76,73 C66,70 56,70 54,73 C52,70 42,70 32,73 Z" />
+
+    <!-- Sprout Leaves (Agriculture Core) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,48 C54,34 38,34 38,48 C38,58 50,62 54,62 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,48 C54,34 70,34 70,48 C70,58 58,62 54,62 Z" />
+
+    <!-- Sprout Stem going into the book crease -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M53.2,46 L54.8,46 L54.8,68 L53.2,68 Z" />
+</vector>

@@ -1,0 +1,6 @@
+{
+  "name": "SAU Portal",
+  "description": "Sher-e-Bangla Agricultural University (SAU) portal for public notices, event updates, and direct access links.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
